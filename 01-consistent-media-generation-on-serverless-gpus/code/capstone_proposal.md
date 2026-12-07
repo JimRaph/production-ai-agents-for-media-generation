@@ -12,7 +12,7 @@ Each run takes product photos, product details and brand guidelines. It produces
 
 - **Dataset source:** `data/products_100.jsonl` (100 synthetic product records and original sample product photos created for this project.).
 - **Schema:** `id`, `sku`, `product_name`, `category`, `description`, `key_features`, `brand_name`, `brand_colors`, `product_image_uri`, `product_cutout_uri`, `campaign_goal`, `target_audience`, `visual_style`, `cta`.
-- **Target batch size:** 100 records for image generation, with a deterministic 10-record sample (`seed=42`) for video generation. Each record receives one main advertising image. The system creates different placement sizes from the approved image without another GPU generation.
+- **Target batch size:** 100 records for image generation, with a deterministic 10-record sample (`seed=42`) for video generation. Each record receives one main advertising image.
 
 ### 3. GPU Media Models
 
@@ -41,32 +41,30 @@ Each run takes product photos, product details and brand guidelines. It produces
 
 **Initial SLO target:** At least 95% of valid records should produce accepted assets, and each batch should finish within 90 minutes after its GPU workers are ready. I will review this target after the pilot run.
 
-### 5. Initial Budget Estimate (Using the Lesson 1.5 Cost Model)
+### 5. Initial Budget Estimate
 
-**Planning rate:** H100 preemptible GPU at `$0.90/h` in `eu-north1`. Source: [Nebius live GPU prices](https://nebius.com/spot-prices). Rate checked on 6 December 2026. The spot price can change.
+**Planning rate:** I will use an estimated H100 preemptible GPU rate of `$1.30/h` in `eu-north1`. I have included an additional margin in this rate to allow for price variation.
 
-`rate = $0.90 / 3600 = $0.00025/s`
+`rate = $1.30 / 3600 = $0.0003611/s`
 
-The generation times below are initial planning estimates. I will replace them with measured times after the first pilot.
+I have not benchmarked the selected models on the target GPU yet (I want to save credit for capstone and other homeworks). Therefore, the generation times below are purely assumptions for the initial budget (I asked gemini how long it would take the models I listed in said gpu to generate a single image and video. 600s for video is low for high quality). These are just assumptions for the sake for this proposal submission.
 
-- **Image model:** Assume `t_gen = 60 s` per image.
-  - `c_image = $0.00025 × 60 = $0.015` per image.
+- **Image model:** I will initially budget for `t_gen = 60 s` per image.
+  - `c_image = $0.0003611 × 60 ≈ $0.02167` per image.
   - 100 images + 20% retries = 120 generations.
-  - Variable cost: `120 × $0.015 = $1.80`.
+  - Variable cost: `120 × $0.02167 ≈ $2.60`.
 
-- **Video model:** Assume `t_gen = 600 s` per video.
-  - `c_video = $0.00025 × 600 = $0.15` per video.
+- **Video model:** I will initially budget for `t_gen = 600 s` per video.
+  - `c_video = $0.0003611 × 600 ≈ $0.21667` per video.
   - 10 videos + 20% retries = 12 generations.
-  - Variable cost: `12 × $0.15 = $1.80`.
+  - Variable cost: `12 × $0.21667 ≈ $2.60`.
 
-- **Fixed startup + load overhead:** Assume `t_start + t_ready = 900 s` per worker run.
-  - `F = $0.00025 × 900 = $0.225` per run.
-  - Two image shard Jobs and two video shard Jobs: `4 × $0.225 = $0.90`.
+- **Fixed startup and model-load overhead:** I will initially allow `t_start + t_ready = 900 s` per worker run.
+  - `F = $0.0003611 × 900 ≈ $0.325` per run.
+  - Two image shard Jobs and two video shard Jobs: `4 × $0.325 = $1.30`.
 
 - **Estimated total GPU cost for the capstone batch:**
-  - Fixed cost: `$0.90`
-  - Image generation: `$1.80`
-  - Video generation: `$1.80`
-  - **Total: approximately `$4.50` GPU compute.**
-
-This estimate excludes object storage and network transfer costs. The final report will use actual GPU prices and measured generation, startup and model-load times.
+  - Fixed cost: `$1.30`
+  - Image generation: `$2.60`
+  - Video generation: `$2.60`
+  - **Estimated total: approximately `$6.50` in GPU compute.**
