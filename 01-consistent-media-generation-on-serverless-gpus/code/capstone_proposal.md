@@ -20,7 +20,7 @@ Each run takes product photos, product details and brand guidelines. It produces
 |---|---|---|---|---|
 | `image` | `Qwen/Qwen-Image-Edit-2511` (`9736056`) | Image-to-image editing (`1024x1024` PNG) | `gpu-h100-sxm` (`1gpu-16vcpu-200gb`, preemptible) | [Apache-2.0](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) |
 | `video` | `Wan-AI/Wan2.2-I2V-A14B-Diffusers` (`58d0c26`) | Image-to-video (`832x480` MP4, 5 s) | `gpu-h100-sxm` (`1gpu-16vcpu-200gb`, preemptible) | [Apache-2.0](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) |
-| Optional Model 3 | — | — | — | — |
+
 
 ### 4. Pipeline & Quality Checks
 
